@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>覃规赞 - AI 应用工程师简历</title>
+<style>
+  /* ===== billryan/resume LaTeX 复刻样式 =====
+     原版参数: A4, 11pt, 边距 left/right 0.8in, top 0.70in, bottom 0.55in
+     姓名: \Huge 小型大写 居中 | 基本信息: sans \large 居中
+     节标题: \Large 小型大写 + 横线 | 条目: \large 标题左 日期右
+  */
+  :root {
+    --page-width: 210mm;
+    --pad-lr: 20.3mm;   /* 0.8in */
+    --pad-top: 17mm;    /* ~0.67in */
+    --pad-bottom: 12mm; /* ~0.47in */
+    --rule-color: #000;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #525659;
+    font-family: "Times New Roman", Georgia, "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
+    font-size: 11pt;
+    line-height: 1.28;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .page {
+    width: var(--page-width);
+    min-height: 297mm;
+    margin: 6mm auto;
+    padding: var(--pad-top) var(--pad-lr) var(--pad-bottom);
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  }
+
+  /* ===== 头部: 姓名信息左、证件照右, 与正文同一栅格 ===== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4pt;
+  }
+  .name {
+    font-size: 24pt;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .basic-info {
+    margin-top: 10pt;
+    font-family: "Helvetica Neue", Arial, "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+  .basic-info a { color: #000; text-decoration: none; }
+  .basic-info .sep { margin: 0 0.6em; color: #444; }
+
+  /* ===== 证件照 (对应原版 resume_photo.tex, 一寸照 25x35mm, 头部右列) ===== */
+  .photo-box {
+    position: relative;   /* 作为内部 img/提示文字的绝对定位基准 */
+    flex: none;
+    width: 25mm;
+    height: 35mm;
+    border: 1px solid #999;
+    background: #f5f5f5;
+  }
+  .photo-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* 自动裁剪填满, 避免拉伸变形 */
+    z-index: 1;
+  }
+  .photo-box .photo-tip {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #999;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  /* ===== 节标题: 小型大写 + 横线 (\titlerule) ===== */
+  h2 {
+    font-size: 14.5pt;        /* \Large */
+    font-variant: small-caps;
+    font-weight: normal;
+    letter-spacing: .5px;
+    border-bottom: 1px solid var(--rule-color);
+    padding-bottom: 1pt;
+    margin: 7pt 0 5pt;
+  }
+  section:first-of-type h2 { margin-top: 0; }
+
+  /* ===== 条目: 标题左 粗体, 日期右 (\datedsubsection) ===== */
+  .entry { margin-bottom: 4pt; }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5pt;        /* \large */
+  }
+  .entry-head .title { font-weight: bold; }
+  .entry-head .date { font-weight: normal; white-space: nowrap; }
+  .role {
+    font-style: italic;
+    margin: 1pt 0 2pt;
+  }
+
+  /* ===== 列表: 紧凑 (\setlist{noitemsep, topsep=0.25em}) ===== */
+  ul {
+    list-style: disc;
+    margin-top: 2pt;
+    margin-bottom: 2pt;
+    padding-left: 1.5pc;      /* leftmargin=1.5pc */
+  }
+  li { margin: 0; }
+  li + li { margin-top: 1pt; }
+
+  /* 一行式条目 (\datedline) */
+  .dated-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 1pt 0;
+  }
+
+  /* ===== 打印 ===== */
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; width: auto; min-height: auto; }
+    .no-print { display: none; }
+  }
+
+  .no-print {
+    position: fixed; top: 12px; right: 12px;
+  }
+  .no-print button {
+    padding: 8px 16px; font-size: 14px; cursor: pointer;
+    background: #1a73e8; color: #fff; border: none; border-radius: 4px;
+  }
+  .no-print button:hover { background: #1558b0; }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+
+<div class="page">
+
+  <!-- ===== 头部: 姓名信息 + 证件照 ===== -->
+  <div class="header">
+    <div>
+      <h1 class="name">覃规赞</h1>
+      <div class="basic-info">
+        求职意向：AI 应用工程师 · 深圳<br>
+        ✉ <a href="mailto:1808332182@qq.com">1808332182@qq.com</a>
+        <span class="sep">|</span> ☎ 19152279241<br>
+        24 岁 · 本科
+        <span class="sep">|</span> 2 年制造业 AI 落地经验
+      </div>
+    </div>
+    <div class="photo-box">
+      <span class="photo-tip">证件照<br>photo.jpg</span>
+      <img src="photo.jpg" alt="证件照" onerror="this.remove()">
+    </div>
+  </div>
+
+  <!-- ===== 教育背景 ===== -->
+  <section>
+    <h2>教育背景</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="title">桂林电子科技大学</span>
+        <span class="date">2020.09 - 2024.06</span>
+      </div>
+      <div class="role">软件工程 &nbsp;本科</div>
+      <ul>
+        <li>GPA：3.6/4.0（专业前 15%），连续两年获校级二等奖学金、三好学生</li>
+        <li>核心课程：数据结构、操作系统、计算机网络、数据库系统、软件工程、机器学习</li>
+        <li>学科竞赛：蓝桥杯省级二等奖、全国大学生数学建模竞赛省级三等奖</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 工作经历 ===== -->
+  <section>
+    <h2>工作经历</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="title">深圳村田科技有限公司</span>
+        <span class="date">2024.08 - 至今</span>
+      </div>
+      <div class="role">数智化工程师</div>
+      <ul>
+        <li>主导「生产不良数据分析 AI Agent」从 0 到 1 落地：统合 MES 等多业务系统数据，基于 RAG + LangGraph 构建分析 Agent，单次异常调查耗时由 4 小时压缩至 10 分钟</li>
+        <li>独立完成本地 LLM 模型构筑与部署，为翻译、不良分析、票据核对等内部 AI 应用提供统一私有化推理能力</li>
+        <li>开发实时翻译工具：本地部署 ASR 与 LLM 模型，实现会议实时转写、中日互译与纪要自动发行，覆盖约 200 人、80 场会议/周，每周节约人工约 20 小时</li>
+        <li>开发发票自动识别核对助手，实现发票信息自动提取与业务系统核对，替代人工逐张录入比对</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="title">桂林瑞威赛德科技有限公司</span>
+        <span class="date">2023.06 - 2023.12</span>
+      </div>
+      <div class="role">系统运维工程师（实习）</div>
+      <ul>
+        <li>负责 Linux 服务器运行环境配置与维护，掌握常用命令、Shell 脚本及用户权限管理</li>
+        <li>使用 Docker 完成应用程序打包与容器化部署，实践 Dockerfile 编写与 docker-compose 编排</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 项目经历 ===== -->
+  <section>
+    <h2>项目经历</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="title">生产不良数据分析 AI Agent</span>
+        <span class="date">2026.05 - 2026.10</span>
+      </div>
+      <ul>
+        <li><b>项目描述：</b>生产异常调查需跨系统手工取数核对，单次约 4 小时且依赖资深工程师经验</li>
+        <li><b>个人职责：</b>统合多业务系统数据，基于 RAG + LangGraph 构建分析 Agent，自动输出异常调查建议</li>
+        <li><b>项目成果：</b>单次异常调查时间由 4 小时缩短至 10 分钟，调查效率提升约 95%</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="title">实时翻译工具</span>
+        <span class="date">2026.03 - 2026.06</span>
+      </div>
+      <ul>
+        <li><b>项目描述：</b>日籍管理层无法理解中方员工的报告会与面谈内容，会议纪要依赖人工整理发行</li>
+        <li><b>个人职责：</b>本地部署 ASR 与 LLM 模型，独立开发实时翻译系统，实现会议实时转写、中日互译与纪要自动生成发行</li>
+        <li><b>项目成果：</b>纪要发行由 15 分钟/场缩短至即时送达，每周节约人工约 20 小时</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 专业技能 ===== -->
+  <section>
+    <h2>专业技能</h2>
+    <ul>
+      <li><b>编程语言与框架：</b>Python、FastAPI、SQL</li>
+      <li><b>AI 应用开发：</b>LangGraph、RAG、AI Agent 构建；本地 LLM/ASR 私有化部署；MinerU 文档解析</li>
+      <li><b>数据与制造集成：</b>Oracle、MES 系统对接，多业务系统数据统合</li>
+      <li><b>运维部署：</b>Linux 环境配置、Docker 容器化打包与部署</li>
+      <li><b>语言能力：</b>英语 CET-6</li>
+    </ul>
+  </section>
+
+</div>
+
+</body>
+</html>
