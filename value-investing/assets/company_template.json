@@ -1,0 +1,32 @@
+{
+  "_说明": "复制本文件并填入真实数据。所有金额单位必须一致（如亿元）。带 null 或省略的字段会跳过相关指标。years 按时间从早到晚排列。以下为虚构示例数据。",
+  "name": "星云科技（虚构示例）",
+  "industry": "科技",
+  "unit": "亿元",
+  "price": 25,
+  "shares": 10,
+  "years": ["2023", "2024", "2025"],
+  "revenue": [20, 25, 32],
+  "gross_profit": [8.0, 10.3, 13.4],
+  "net_profit": [5.0, 6.5, 8.5],
+  "adjusted_net_profit": [4.6, 6.0, 8.0],
+  "operating_cashflow": [5.5, 7.0, 9.5],
+  "capex": [1.2, 1.4, 1.6],
+  "receivables": [2.0, 2.4, 3.0],
+  "inventory": [1.0, 1.3, 1.6],
+  "total_assets": [35, 42, 52],
+  "total_liabilities": [11, 11, 12],
+  "equity": [24, 31, 40],
+  "current_assets": [18, 22, 28],
+  "current_liabilities": [8, 8, 9],
+  "goodwill": [0.5, 0.5, 0.5],
+  "cash": [8, 10, 13],
+  "interest_debt": [2, 2, 2],
+  "dividend": [1.5, 2.0, 2.5],
+  "hist_pe_median": 32,
+  "sector_peers": [
+    {"name": "同行A", "pe": 38, "pb": 7.0, "roe": 0.20},
+    {"name": "同行B", "pe": 35, "pb": 6.5, "roe": 0.18},
+    {"name": "同行C", "pe": 28, "pb": 5.0, "roe": 0.15}
+  ]
+}
